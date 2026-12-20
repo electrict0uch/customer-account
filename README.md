@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# Кабинет покупателя
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Фронтенд-прототип страницы заявки № 853933 для торговой компании. Покупатель видит ход обработки, связь между запрошенными и предложенными товарами, предварительную стоимость, реквизиты плательщика и учебный PDF-счёт.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Нужен Node.js 20.19+.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Vite выведет локальный адрес (обычно `http://localhost:5173`). Проверки:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Сценарий
+
+На интерактивном таймлайне можно посмотреть пять демонстрационных этапов:
+
+1. **Заявка получена:** предложения и суммы ещё нет.
+2. **Подбор товаров:** исходное состояние учебных данных. Подобраны 9 из 10 позиций, предварительный итог — 131 786 ₽, одна позиция ждёт подбора. От покупателя действий не требуется.
+3. **Предложение готово:** покупатель может проверить подобранные товары. Оставшаяся позиция не включена в предложение.
+4. **Счёт выставлен:** доступно скачивание PDF. Учебный счёт относится к оценённым позициям.
+5. **Заявка обработана:** подготовка предложения и документов завершена. Отсутствующая позиция остаётся явно отмеченной как не включённая.
+
+Статус оплаты отделён от обработки заявки. На этапах со счётом он показывается отдельной строкой; демопереключатель позволяет сравнить «Ожидает оплаты» и «Оплачено». Переключение этапов и оплаты не сохраняется и не отправляет запросов.
+
+Позиции и реквизиты взяты из `src/data/order.json`. Итог рассчитывается из сумм подобранных строк в копейках, без неподобранной позиции; цена для неё отображается прочерком, а не нулём. Длинные названия показываются полностью. На узком экране строки таблицы превращаются в карточки. PDF хранится в `public/materials/invoice-demo.pdf`; ссылка строится из `invoice.url` в JSON.
+
+## Стек и структура
+
+- **React + TypeScript:** компоненты и типы заявки.
+- **Vite:** локальная разработка и статическая сборка.
+- **CSS Modules:** стили страницы и адаптация без дополнительного UI-фреймворка.
+- **Lucide React:** пиктограммы интерфейса.
+- **Статический JSON:** источник учебных данных вместо бэкенда.
+
+Основной экран — `src/App.tsx`, стили — `src/App.module.css`, форматирование сумм и выбор позиций — `src/lib/order.ts`, сценарии этапов — `src/lib/stages.ts`.
+
+## Публикация на Vercel
+
+1. Отправить репозиторий на GitHub.
+2. В Vercel выбрать **New Project** и импортировать `electrict0uch/customer-account`.
+3. Проверить параметры: **Framework Preset — Vite**, **Build Command — `npm run build`**, **Output Directory — `dist`**. Корень проекта — корень репозитория.
+4. Нажать **Deploy** и проверить выданную HTTPS-ссылку. Последующие коммиты в `main` будут создавать новые развёртывания.
+
+## Ограничения
+
+Это статический прототип без входа в аккаунт, учётной системы и реальной оплаты. Состояния после этапа подбора моделируют сценарий; они не являются фактической историей заявки. Реквизиты и PDF учебные, счёт не предназначен для платежа. Для рабочего кабинета понадобятся серверное хранение заявок, API, авторизация покупателя, разграничение доступа к заявкам и выдача счетов с проверкой прав.
+
+При подготовке прототипа использовался AI для обсуждения сценария, макета и помощи в реализации; данные и результат проверялись по учебным файлам.
