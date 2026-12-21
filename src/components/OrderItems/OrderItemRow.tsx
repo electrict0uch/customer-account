@@ -7,15 +7,16 @@ type Props = {
   item: OrderItem
   showOffer: boolean
   pendingLabel: string
+  pendingShippingLabel: string
 }
 
-export function OrderItemRow({ item, showOffer, pendingLabel }: Props) {
+export function OrderItemRow({ item, showOffer, pendingLabel, pendingShippingLabel }: Props) {
   const matched = showOffer && item.status === 'matched'
 
   return (
-    <tr className={matched ? styles.row : `${styles.row} ${styles.pendingRow}`}>
-      <td className={styles.numberCell}>{item.id}</td>
-      <td className={styles.productCell}>
+    <tr role="row" className={matched ? styles.row : `${styles.row} ${styles.pendingRow}`}>
+      <td role="cell" className={styles.numberCell}>{item.id}</td>
+      <td role="cell" className={styles.productCell}>
         <span className={styles.requestedLabel}>В заявке</span>
         <span className={styles.requestedName}>{item.clientName}</span>
         {matched ? (
@@ -31,14 +32,14 @@ export function OrderItemRow({ item, showOffer, pendingLabel }: Props) {
           </span>
         )}
       </td>
-      <td className={styles.quantityCell} data-label="Количество">{formatQuantity(item.quantity)} {item.unit}</td>
-      <td className={styles.numericCell} data-label="Цена">
-        {matched && item.unitPriceKopecks !== null ? formatMoney(item.unitPriceKopecks) : '—'}
+      <td role="cell" className={styles.quantityCell} data-label="Количество">{formatQuantity(item.quantity)} {item.unit}</td>
+      <td role="cell" className={styles.numericCell} data-label="Цена">
+        {matched ? formatMoney(item.unitPriceKopecks) : '—'}
       </td>
-      <td className={`${styles.numericCell} ${styles.lineTotal}`} data-label="Сумма">
-        {matched && item.lineTotalKopecks !== null ? formatMoney(item.lineTotalKopecks) : '—'}
+      <td role="cell" className={`${styles.numericCell} ${styles.lineTotal}`} data-label="Сумма">
+        {matched ? formatMoney(item.lineTotalKopecks) : '—'}
       </td>
-      <td className={styles.etaCell} data-label="Отгрузка">{matched ? item.shippingEta : 'Уточняется'}</td>
+      <td role="cell" className={styles.etaCell} data-label="Отгрузка">{matched ? item.shippingEta : pendingShippingLabel}</td>
     </tr>
   )
 }

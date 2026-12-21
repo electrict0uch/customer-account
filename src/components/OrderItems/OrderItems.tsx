@@ -23,14 +23,15 @@ export function OrderItems({ items, matchedCount, total, view }: Props) {
         <span style={{ width: `${(matchedCount / items.length) * 100}%` }} />
       </div>
       <div className={styles.tableWrap}>
-        <table className={styles.table}>
-          <thead><tr><th scope="col">№</th><th scope="col">Позиция заявки / предложенный товар</th><th scope="col">Кол-во</th><th scope="col">Цена</th><th scope="col">Сумма</th><th scope="col">Отгрузка</th></tr></thead>
-          <tbody>{items.map((item) => <OrderItemRow key={item.id} item={item} showOffer={view.showOffers} pendingLabel={view.pendingLabel} />)}</tbody>
+        <table className={styles.table} role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">№</th><th scope="col" role="columnheader">Позиция заявки / предложенный товар</th><th scope="col" role="columnheader">Кол-во</th><th scope="col" role="columnheader">Цена</th><th scope="col" role="columnheader">Сумма</th><th scope="col" role="columnheader">Отгрузка</th></tr></thead>
+          <tbody role="rowgroup">{items.map((item) => <OrderItemRow key={item.id} item={item} showOffer={view.showOffers}
+            pendingLabel={view.pendingLabel} pendingShippingLabel={view.pendingShippingLabel} />)}</tbody>
         </table>
       </div>
       <div className={styles.footer}>
         <div>
-          <strong>{matchedCount ? 'Предварительный итог' : 'Итог пока не рассчитан'}</strong>
+          <strong>{view.totalLabel}</strong>
           <p>{view.totalNote}</p>
         </div>
         <strong className={styles.total}>{matchedCount ? formatMoney(total) : '—'}</strong>

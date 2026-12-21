@@ -1,7 +1,7 @@
 .root { padding: 20px 20px 16px; }
 .heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .heading h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
-.demoNote { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; color: #65728a; font-size: 13px; font-style: italic; }
+.demoNote { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; color: #52627a; font-size: 13px; font-style: italic; }
 .demoBadge { display: inline-flex; border: 1px solid #1764f3; color: #0756d5; border-radius: 7px; padding: 5px 11px; font-size: 14px; font-style: normal; font-weight: 600; }
 .timeline { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 32px 0 27px; padding: 0; }
 .step { min-width: 0; position: relative; }

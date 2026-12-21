@@ -16,37 +16,35 @@ const order = orderJson as Order
 function App() {
   const [stageIndex, setStageIndex] = useState(1)
   const [paymentPaid, setPaymentPaid] = useState(order.paymentStatus === 'paid')
-  const view = getStageView(stageIndex)
-  const matchedItems = getMatchedItems(order, view.showOffers)
-  const total = getTotal(matchedItems)
-  const invoiceAvailable = stageIndex >= 3
-  const paid = invoiceAvailable && paymentPaid
-
-  function chooseStage(index: number) {
-    setStageIndex(index)
-    if (index < 3) setPaymentPaid(false)
-  }
+  const allMatchedItems = getMatchedItems(order)
+  const view = getStageView(stageIndex, {
+    matchedCount: allMatchedItems.length,
+    totalCount: order.items.length,
+  })
+  const visibleMatchedItems = view.showOffers ? allMatchedItems : []
+  const total = getTotal(visibleMatchedItems)
+  const paid = view.invoiceAvailable && paymentPaid
 
   return (
     <div className={styles.page}>
       <SiteHeader payerName={order.payer.name} />
       <main className={styles.container}>
-        <nav className={styles.breadcrumbs} aria-label="Навигация">
+        <div className={styles.breadcrumbs}>
           <span>Мои заявки</span><span className={styles.slash}>/</span><span>Заявка № {order.number}</span>
-        </nav>
+        </div>
         <div className={styles.titleRow}>
           <h1>Заявка № {order.number}</h1>
           <span className={styles.statusBadge}>{view.title}</span>
         </div>
 
-        <StatusTimeLine stageIndex={stageIndex} view={view} onSelectStage={chooseStage} />
+        <StatusTimeLine stageIndex={stageIndex} view={view} onSelectStage={setStageIndex} />
 
         <div className={styles.contentGrid}>
-          <OrderItems items={order.items} matchedCount={matchedItems.length} total={total} view={view} />
+          <OrderItems items={order.items} matchedCount={visibleMatchedItems.length} total={total} view={view} />
           <aside className={styles.sidebar} aria-label="Детали заявки">
-            <OrderSummary matchedCount={matchedItems.length} total={total} />
+            <OrderSummary matchedCount={visibleMatchedItems.length} total={total} view={view} />
             <PayerCard payer={order.payer} />
-            <InvoiceCard invoice={order.invoice} available={invoiceAvailable} paid={paid}
+            <InvoiceCard invoice={order.invoice} available={view.invoiceAvailable} paid={paid}
               onTogglePaid={() => setPaymentPaid((current) => !current)} />
           </aside>
         </div>

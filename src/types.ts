@@ -1,15 +1,29 @@
-export type OrderItem = {
+type BaseOrderItem = {
   id: number
   clientName: string
-  supplierName: string | null
-  supplierSku: string | null
   quantity: number
   unit: string
-  unitPriceKopecks: number | null
-  lineTotalKopecks: number | null
-  shippingEta: string | null
-  status: 'matched' | 'pending'
 }
+
+export type MatchedOrderItem = BaseOrderItem & {
+  status: 'matched'
+  supplierName: string
+  supplierSku: string
+  unitPriceKopecks: number
+  lineTotalKopecks: number
+  shippingEta: string
+}
+
+export type PendingOrderItem = BaseOrderItem & {
+  status: 'pending'
+  supplierName: null
+  supplierSku: null
+  unitPriceKopecks: null
+  lineTotalKopecks: null
+  shippingEta: null
+}
+
+export type OrderItem = MatchedOrderItem | PendingOrderItem
 
 export type Order = {
   number: string

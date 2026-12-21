@@ -1,4 +1,4 @@
-import type { Order, OrderItem } from '../types'
+import type { MatchedOrderItem, Order } from '../types'
 
 const moneyFormatter = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
@@ -16,10 +16,10 @@ export function formatQuantity(quantity: number): string {
   return quantityFormatter.format(quantity)
 }
 
-export function getMatchedItems(order: Order, showOffers: boolean): OrderItem[] {
-  return showOffers ? order.items.filter((item) => item.status === 'matched') : []
+export function getMatchedItems(order: Order): MatchedOrderItem[] {
+  return order.items.filter((item): item is MatchedOrderItem => item.status === 'matched')
 }
 
-export function getTotal(items: OrderItem[]): number {
-  return items.reduce((sum, item) => sum + (item.lineTotalKopecks ?? 0), 0)
+export function getTotal(items: MatchedOrderItem[]): number {
+  return items.reduce((sum, item) => sum + item.lineTotalKopecks, 0)
 }

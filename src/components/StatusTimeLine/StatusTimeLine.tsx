@@ -23,7 +23,7 @@ export function StatusTimeLine({ stageIndex, view, onSelectStage }: Props) {
           <li key={stage.title} className={`${styles.step} ${index < stageIndex ? styles.done : ''} ${index === stageIndex ? styles.current : ''}`}>
             <button type="button" className={styles.stepButton} onClick={() => onSelectStage(index)}
               aria-current={index === stageIndex ? 'step' : undefined}
-              aria-label={`${stage.title}. ${index === stageIndex ? 'Текущий этап' : 'Показать этап'}`}>
+              aria-label={`${stage.title}. ${index < stageIndex ? 'Пройденный этап' : index === stageIndex ? 'Текущий этап' : 'Будущий этап'}. Показать состояние`}>
               <span className={styles.dot}>
                 {index < stageIndex ? <Check size={18} strokeWidth={3} /> : index === stageIndex ? <span className={styles.innerDot} /> : null}
               </span>

@@ -3,4 +3,4 @@
 .root > strong { display: block; margin: 11px 0 6px; font-size: 16px; }
 .root p { margin: 4px 0 0; font-size: 13px; color: #40516b; line-height: 1.4; }
 .requisites { display: flex; gap: 12px; flex-wrap: wrap; color: #40516b; font-size: 13px; }
-.root .trainingNote { color: #8995a8; font-size: 11px; margin-top: 10px; }
+.root .trainingNote { color: #52627a; font-size: 12px; margin-top: 10px; }
