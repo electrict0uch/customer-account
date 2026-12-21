@@ -6,6 +6,8 @@ export const stages = [
   { title: 'Заявка обработана', message: 'Обработка заявки завершена', action: 'Предложение и счёт подготовлены. Статус оплаты указан отдельно.', showOffers: true, pendingLabel: 'Не включена в предложение', totalNote: 'Итог включает только позиции с предложением.' },
 ] as const
 
+export type StageView = (typeof stages)[number]
+
 export function getStageView(index: number) {
   return stages[index] ?? stages[1]
 }

@@ -1,0 +1,39 @@
+.root { padding: 20px; min-width: 0; }
+.heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.heading h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
+.heading > span { color: #334560; white-space: nowrap; font-size: 15px; }
+.progressTrack { width: 100%; height: 10px; background: #dfe5ec; border-radius: 99px; overflow: hidden; margin: 16px 0 20px; }
+.progressTrack span { display: block; height: 100%; background: #1164ee; border-radius: inherit; transition: width .3s ease; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 13px; }
+.table th { padding: 11px 9px; background: #edf2f7; border-top: 1px solid #dfe6ef; border-bottom: 1px solid #dfe6ef; color: #26354e; font-weight: 700; text-align: left; }
+.table th:first-child { border-left: 1px solid #dfe6ef; border-top-left-radius: 8px; width: 38px; }
+.table th:nth-child(2) { width: 45%; }
+.table th:nth-child(3) { width: 9%; }
+.table th:nth-child(4) { width: 12%; }
+.table th:nth-child(5) { width: 13%; }
+.table th:last-child { border-right: 1px solid #dfe6ef; border-top-right-radius: 8px; width: 16%; }
+.table td { vertical-align: middle; padding: 13px 9px; border-bottom: 1px solid #e1e7ef; line-height: 1.35; }
+.footer { display: flex; justify-content: space-between; align-items: start; gap: 18px; border-top: 1px solid #d8e1eb; margin-top: 22px; padding: 17px 3px 1px; }
+.footer > div > strong { font-size: 18px; }
+.footer p { color: #586981; margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
+.total { font-size: 23px; white-space: nowrap; }
+@media (max-width: 1100px) { .table { min-width: 780px; } }
+@media (max-width: 620px) {
+  .root { padding: 16px; }
+  .heading { flex-wrap: wrap; }
+  .heading h2 { font-size: 20px; }
+  .heading > span { font-size: 13px; }
+  .progressTrack { margin: 13px 0 15px; height: 8px; }
+  .tableWrap { overflow: visible; }
+  .table { min-width: 0; display: block; }
+  .table thead { display: none; }
+  .table tbody { display: grid; gap: 10px; }
+  .table tr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 12px; border: 1px solid var(--row-border, #dfe6ef); border-radius: 9px; padding: 12px; background: var(--row-bg, #fff); }
+  .table td { display: block; border: 0; padding: 0; font-size: 13px; }
+  .table td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; color: #8390a3; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+  .footer { margin-top: 16px; }
+  .footer > div > strong { font-size: 16px; }
+  .footer p { font-size: 12px; }
+  .total { font-size: 19px; }
+}

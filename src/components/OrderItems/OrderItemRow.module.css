@@ -1,0 +1,23 @@
+.row { --row-bg: #fff; --row-border: #dfe6ef; }
+.pendingRow { --row-bg: #fff8e9; --row-border: #f2dfb6; background: #fff8e9; }
+.pendingRow td { border-bottom-color: #f3e5c4; }
+.numberCell { color: #526179; text-align: center; }
+.productCell { overflow-wrap: anywhere; }
+.productCell span, .productCell strong { display: block; }
+.requestedLabel, .offerLabel { text-transform: uppercase; letter-spacing: .06em; font-size: 10px; font-weight: 750; color: #8190a4; }
+.requestedName { color: #46556e; margin: 2px 0 7px; }
+.offerLabel { color: #3a78da; margin-top: 2px; }
+.offeredName { font-size: 14px; line-height: 1.35; color: #0c1935; font-weight: 720; margin-top: 2px; }
+.sku { color: #8692a4; font-size: 11px; margin-top: 3px; }
+.quantityCell, .numericCell { white-space: nowrap; }
+.lineTotal { font-weight: 700; }
+.etaCell { color: #42526d; }
+.pendingText { display: flex !important; align-items: center; gap: 7px; color: #ad6200; font-weight: 700; margin-top: 7px; }
+.pendingText svg { flex: none; }
+@media (max-width: 620px) {
+  .numberCell { grid-column: 1 / -1; text-align: left; font-size: 11px; color: #8290a4; margin-bottom: 5px; }
+  .numberCell::before { content: 'Позиция № '; }
+  .productCell { grid-column: 1 / -1; margin-bottom: 12px; }
+  .quantityCell, .numericCell, .etaCell { border-top: 1px solid #e8edf3 !important; padding-top: 8px !important; margin-top: 5px; }
+  .etaCell { grid-column: 1 / -1; }
+}

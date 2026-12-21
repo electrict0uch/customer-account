@@ -1,0 +1,14 @@
+.root { background: #fff; border-bottom: 1px solid #dfe6ef; box-shadow: 0 2px 12px #20334c08; }
+.inner { max-width: 1540px; min-height: 72px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 14px; color: #0c1935; font-size: 22px; font-weight: 750; letter-spacing: -.025em; }
+.brand svg { color: #1460ed; flex: none; }
+.account { display: flex; align-items: center; gap: 12px; color: #14213c; font-weight: 550; white-space: nowrap; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #60718b; background: #e8edf4; }
+.account > svg { color: #74839b; }
+@media (max-width: 1100px) { .inner { padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 620px) {
+  .inner { min-height: 62px; }
+  .brand { font-size: 17px; gap: 9px; }
+  .brand svg { width: 26px; }
+  .accountName, .account > svg { display: none; }
+}

@@ -1,0 +1,40 @@
+.root { padding: 20px 20px 16px; }
+.heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.heading h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.035em; }
+.demoNote { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; color: #65728a; font-size: 13px; font-style: italic; }
+.demoBadge { display: inline-flex; border: 1px solid #1764f3; color: #0756d5; border-radius: 7px; padding: 5px 11px; font-size: 14px; font-style: normal; font-weight: 600; }
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 32px 0 27px; padding: 0; }
+.step { min-width: 0; position: relative; }
+.step:not(:last-child)::after { content: ''; position: absolute; top: 16px; left: calc(50% + 17px); width: calc(100% - 34px); height: 2px; background: #aeb9ca; }
+.step.done::after { background: #20af65; }
+.stepButton { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding: 0 4px; border: 0; background: transparent; color: #17243b; text-align: center; }
+.stepButton:hover .label { color: #0756d5; }
+.dot { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #90a0b7; border-radius: 50%; background: #fff; color: #fff; position: relative; z-index: 1; transition: transform .18s ease; }
+.stepButton:hover .dot { transform: scale(1.09); }
+.done .dot { background: #17a35d; border-color: #17a35d; }
+.current .dot { background: #1164ee; border-color: #1164ee; box-shadow: 0 0 0 9px #dceaff; }
+.innerDot { width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+.label { font-size: 15px; line-height: 1.28; }
+.current .label { color: #0756d5; font-weight: 750; }
+.notice { display: flex; align-items: center; gap: 16px; background: linear-gradient(90deg, #edf5ff, #dceafe); border-radius: 8px; padding: 14px 18px; color: #0a4bbb; }
+.notice svg { flex: none; }
+.notice div { display: flex; flex-direction: column; gap: 3px; }
+.notice strong { font-size: 16px; }
+.notice span { color: #334560; font-size: 14px; line-height: 1.4; }
+@media (max-width: 780px) { .demoNote > span:last-child { display: none; } }
+@media (max-width: 620px) {
+  .root { padding: 16px; }
+  .heading h2 { font-size: 20px; }
+  .demoBadge { font-size: 12px; padding: 4px 7px; }
+  .timeline { display: block; margin: 23px 0 18px 4px; }
+  .step { min-height: 59px; }
+  .step:last-child { min-height: 35px; }
+  .step:not(:last-child)::after { left: 15px; top: 32px; width: 2px; height: calc(100% - 32px); }
+  .stepButton { flex-direction: row; justify-content: flex-start; text-align: left; gap: 17px; padding: 0; }
+  .dot { width: 32px; height: 32px; flex: none; }
+  .current .dot { box-shadow: 0 0 0 6px #dceaff; }
+  .label { font-size: 14px; }
+  .notice { align-items: flex-start; padding: 12px; gap: 10px; }
+  .notice strong { font-size: 14px; }
+  .notice span { font-size: 12px; }
+}

@@ -1,0 +1,6 @@
+.root { padding: 17px 19px; }
+.root h2 { font-size: 18px; line-height: 1.2; margin: 0 0 9px; letter-spacing: -.025em; }
+.amount { font-size: 38px; font-weight: 770; letter-spacing: -.05em; line-height: 1.1; white-space: nowrap; }
+.root p { margin: 5px 0 0; color: #5b6b82; font-size: 13px; }
+.warning { margin-top: 13px; display: flex; align-items: center; gap: 9px; border-radius: 7px; background: #fff4d9; color: #a95a00; padding: 9px 10px; font-size: 13px; font-weight: 700; }
+.warning svg { flex: none; }
